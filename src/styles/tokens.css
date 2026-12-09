@@ -201,4 +201,13 @@
   [dir="rtl"] .rtl-flip {
     transform: scaleX(-1);
   }
+
+  /* Used by <Progress> so the bar fills from the inline start in both directions */
+  :root,
+  [dir="ltr"] {
+    --progress-dir: -1;
+  }
+  [dir="rtl"] {
+    --progress-dir: 1;
+  }
 }
