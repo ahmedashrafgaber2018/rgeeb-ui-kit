@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../src/styles/tokens.css";
+@import "../src/styles/products.css";
+
+@source "../src";
+
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --font-inter: "Inter";
+  --font-cairo: "Cairo";
+}
