@@ -22,6 +22,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
           registry-url: https://npm.pkg.github.com
+          # Matches package.json scope (change to "@rgeeb" if moved to the rgeeb org).
+          scope: "@ahmedashrafgaber2018"
       - run: pnpm install --frozen-lockfile
       # Opens a "Version Packages" PR while changesets are pending; publishes when that PR is merged.
       - uses: changesets/action@v1
