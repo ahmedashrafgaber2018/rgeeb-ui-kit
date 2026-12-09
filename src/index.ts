@@ -5,6 +5,13 @@ export { cn } from "./lib/cn";
 export * from "./lib/string";
 export * from "./lib/format";
 export * from "./lib/date";
+export {
+  CACHE_TIMES,
+  GC_TIMES,
+  POLL_INTERVALS,
+  DEFAULT_QUERY_OPTIONS,
+  defaultQueryRetry,
+} from "./lib/queryDefaults";
 
 // Theme
 export {
