@@ -14,7 +14,15 @@
     "menu": "Menu",
     "noResults": "No results",
     "confirm": "Confirm",
-    "accessDeniedTitle": "Access denied"
+    "accessDeniedTitle": "Access denied",
+    "areYouSure": "Are you sure?",
+    "deleteConfirm": "This action cannot be undone.",
+    "noPermission": "You don’t have permission to view this page.",
+    "clear": "Clear",
+    "retry": "Try again",
+    "somethingWentWrong": "Something went wrong",
+    "offline": "You are offline. Some data may be out of date.",
+    "back": "Back"
   },
   "auth": {
     "brand": {
@@ -171,5 +179,25 @@
     "voice": "Voice",
     "doork": "Doork",
     "office": "Office"
+  },
+  "shell": {
+    "openMenu": "Open menu",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "profile": "Profile",
+    "account": "Account",
+    "breadcrumb": "Breadcrumb",
+    "mainNavigation": "Main navigation"
+  },
+  "empty": {
+    "title": "Nothing here yet",
+    "description": "When there is data, it will show up here."
+  },
+  "lightbox": {
+    "viewMode": "Picture",
+    "annotated": "Annotated",
+    "clean": "Clean",
+    "errorTitle": "Picture unavailable",
+    "errorDesc": "The snapshot could not be loaded."
   }
 }

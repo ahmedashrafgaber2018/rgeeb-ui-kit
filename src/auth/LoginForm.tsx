@@ -142,7 +142,7 @@ export function LoginForm({
             id="login-remember"
             checked={remember}
             onCheckedChange={(v) => setRemember(v === true)}
-            className="size-5 rounded-md"
+            className="size-5 rounded-[6px]"
           />
           <Label htmlFor="login-remember" className="text-muted-foreground cursor-pointer text-sm font-normal">
             {t("auth.login.rememberMe")}

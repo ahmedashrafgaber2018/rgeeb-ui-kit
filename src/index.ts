@@ -98,3 +98,44 @@ export {
 } from "./auth/validation";
 export type { PasswordStrength } from "./auth/validation";
 export type { LoginResult, VerifyResult, ActionResult, LoginValues, LinkComponentType } from "./auth/types";
+
+// Layout
+export { AppShell, Breadcrumbs } from "./layout/AppShell";
+export type { AppShellProps, NavItem, NavGroup, ShellUser, UserMenuItem, BreadcrumbItem } from "./layout/AppShell";
+
+// Page patterns
+export {
+  PageHeader,
+  StatCard,
+  EmptyState,
+  AccessDenied,
+  ConfirmDeleteDialog,
+  SearchInput,
+  OfflineBanner,
+} from "./components/patterns";
+export type {
+  PageHeaderProps,
+  StatCardProps,
+  EmptyStateProps,
+  ConfirmDeleteDialogProps,
+  SearchInputProps,
+} from "./components/patterns";
+
+// Media
+export { ImageLightbox, ClickableThumbnail, lightboxSlideSrc } from "./components/ImageLightbox";
+export type { LightboxImage, ImageLightboxProps, ClickableThumbnailProps } from "./components/ImageLightbox";
+
+// Permissions
+export { PermissionProvider, usePermission, useCan, useCanFn, Can, hasPermission } from "./permissions/permissions";
+export type { PermissionSet, PermissionAction, PermissionProviderProps } from "./permissions/permissions";
+
+// Hooks
+export {
+  useMediaQuery,
+  useIsMobile,
+  useDebounce,
+  useDebounceSearch,
+  useLocalStorage,
+  useOnlineStatus,
+  useNow,
+} from "./hooks";

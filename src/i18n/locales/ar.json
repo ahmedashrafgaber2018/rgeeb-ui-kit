@@ -14,7 +14,15 @@
     "menu": "القائمة",
     "noResults": "لا توجد نتائج",
     "confirm": "تأكيد",
-    "accessDeniedTitle": "غير مسموح بالوصول"
+    "accessDeniedTitle": "غير مسموح بالوصول",
+    "areYouSure": "هل أنت متأكد؟",
+    "deleteConfirm": "لا يمكن التراجع عن هذا الإجراء.",
+    "noPermission": "ليست لديك صلاحية لعرض هذه الصفحة.",
+    "clear": "مسح",
+    "retry": "حاول مرة أخرى",
+    "somethingWentWrong": "حدث خطأ ما",
+    "offline": "أنت غير متصل بالإنترنت. قد تكون بعض البيانات قديمة.",
+    "back": "رجوع"
   },
   "auth": {
     "brand": {
@@ -171,5 +179,25 @@
     "voice": "Voice",
     "doork": "Doork",
     "office": "Office"
+  },
+  "shell": {
+    "openMenu": "فتح القائمة",
+    "collapseSidebar": "طي القائمة الجانبية",
+    "expandSidebar": "توسيع القائمة الجانبية",
+    "profile": "الملف الشخصي",
+    "account": "الحساب",
+    "breadcrumb": "مسار التنقل",
+    "mainNavigation": "التنقل الرئيسي"
+  },
+  "empty": {
+    "title": "لا يوجد شيء هنا بعد",
+    "description": "عند توفر بيانات ستظهر هنا."
+  },
+  "lightbox": {
+    "viewMode": "الصورة",
+    "annotated": "مع التحديد",
+    "clean": "بدون تحديد",
+    "errorTitle": "الصورة غير متاحة",
+    "errorDesc": "تعذّر تحميل اللقطة."
   }
 }

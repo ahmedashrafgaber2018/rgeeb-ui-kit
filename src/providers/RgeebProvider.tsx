@@ -1,4 +1,5 @@
 import type { i18n as I18nInstance } from "i18next";
+import { DirectionProvider } from "@radix-ui/react-direction";
 import * as React from "react";
 import { I18nextProvider } from "react-i18next";
 import type { ProductId } from "../components/brand/Logo";
@@ -29,16 +30,25 @@ export function RgeebProvider({ i18n, product = "core", themeStorageKey, toaster
     else root.dataset.product = product;
   }, [product]);
 
-  const dir = i18n.dir(i18n.resolvedLanguage || i18n.language);
+  const [lng, setLng] = React.useState(() => i18n.resolvedLanguage || i18n.language);
+  React.useEffect(() => {
+    const onChange = (next: string) => setLng(next);
+    i18n.on("languageChanged", onChange);
+    return () => i18n.off("languageChanged", onChange);
+  }, [i18n]);
+  const dir = i18n.dir(lng);
 
   return (
     <I18nextProvider i18n={i18n}>
-      <ThemeProvider storageKey={themeStorageKey}>
-        <TooltipProvider delayDuration={200}>
-          {children}
-          {toaster && <Toaster position={dir === "rtl" ? "top-left" : "top-right"} dir={dir} richColors />}
-        </TooltipProvider>
-      </ThemeProvider>
+      {/* Radix primitives (Tabs, Slider, menus…) read direction from here, not from <html dir>. */}
+      <DirectionProvider dir={dir}>
+        <ThemeProvider storageKey={themeStorageKey}>
+          <TooltipProvider delayDuration={200}>
+            {children}
+            {toaster && <Toaster position={dir === "rtl" ? "top-left" : "top-right"} dir={dir} richColors />}
+          </TooltipProvider>
+        </ThemeProvider>
+      </DirectionProvider>
     </I18nextProvider>
   );
 }

@@ -79,7 +79,7 @@ export function AuthHero({ product = "core", headline, highlight, description, i
         };
   const items = stats ?? [
     { value: "99.9%", label: t("auth.brand.uptime") },
-    { value: "24/7", label: t("auth.brand.monitor") },
+    { value: "50K+", label: t("auth.brand.users") },
     { value: "ISO 27001", label: t("auth.brand.certified") },
   ];
 
@@ -111,7 +111,7 @@ export function AuthHero({ product = "core", headline, highlight, description, i
           {t("auth.brand.protected")}
         </StatusBadge>
         <StatusBadge dotClass="bg-product-accent text-product-accent" className="end-0 top-2 hidden xl:flex">
-          256-bit SSL
+          <bdi dir="ltr">256-bit SSL</bdi>
         </StatusBadge>
         {illustration ?? <ShieldIllustration className="h-44 w-auto" />}
         <StatusBadge dotClass="bg-status-info text-status-info" className="start-3 bottom-2">
@@ -122,7 +122,9 @@ export function AuthHero({ product = "core", headline, highlight, description, i
       <div className="relative grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
         {items.map((s) => (
           <div key={s.label}>
-            <div className="text-xl font-bold">{s.value}</div>
+            <div className="text-xl font-bold">
+              <bdi dir="ltr">{s.value}</bdi>
+            </div>
             <div className="text-xs text-white/55">{s.label}</div>
           </div>
         ))}
