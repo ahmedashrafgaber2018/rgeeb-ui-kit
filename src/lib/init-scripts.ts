@@ -14,7 +14,7 @@ export type ThemePreference = "light" | "dark" | "system";
  */
 export function getThemeInitScript({
   storageKey = THEME_STORAGE_KEY,
-  defaultTheme = "system",
+  defaultTheme = "light",
 }: { storageKey?: string; defaultTheme?: ThemePreference } = {}): string {
   return `(function(){try{var s=localStorage.getItem(${JSON.stringify(storageKey)});var d=${JSON.stringify(
     defaultTheme,
