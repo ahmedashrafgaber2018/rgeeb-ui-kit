@@ -20,7 +20,9 @@ export default defineConfig({
     const code = readFileSync(entry, "utf8");
     if (!code.startsWith(USE_CLIENT)) writeFileSync(entry, USE_CLIENT + code);
 
-    mkdirSync("dist", { recursive: true });
+    mkdirSync("dist/locales", { recursive: true });
     for (const file of CSS_FILES) copyFileSync(`src/styles/${file}`, `dist/${file}`);
+    // Raw kit messages, for products that want to merge them into their own i18n setup.
+    for (const lng of ["en", "ar"]) copyFileSync(`src/i18n/locales/${lng}.json`, `dist/locales/${lng}.json`);
   },
 });

@@ -17,6 +17,33 @@ export {
 } from "./theme/ThemeProvider";
 export type { Theme, ThemePreference, ThemeContextValue, ThemeProviderProps } from "./theme/ThemeProvider";
 
+// i18n
+export {
+  createI18n,
+  applyLanguage,
+  readStoredLanguage,
+  getLanguageInitScript,
+  getDirection,
+  isRtlLanguage,
+  mergeMessages,
+  kitMessages,
+  SUPPORTED_LANGUAGES,
+  LANGUAGE_STORAGE_KEY,
+} from "./i18n/createI18n";
+export type { CreateI18nOptions, Language } from "./i18n/createI18n";
+export { useIsAr, useDirection } from "./i18n/hooks";
+
+// Provider
+export { RgeebProvider } from "./providers/RgeebProvider";
+export type { RgeebProviderProps } from "./providers/RgeebProvider";
+
+// Brand & switches
+export { Logo, BrandMark } from "./components/brand/Logo";
+export type { LogoProps, BrandMarkProps, ProductId } from "./components/brand/Logo";
+export { LanguageSwitcher } from "./components/LanguageSwitcher";
+export type { LanguageSwitcherProps } from "./components/LanguageSwitcher";
+export { ThemeToggle } from "./components/ThemeToggle";
+
 // UI components (shadcn/Radix, themed with Rgeeb tokens)
 export * from "./components/ui/accordion";
 export * from "./components/ui/alert";

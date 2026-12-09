@@ -1,40 +1,48 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { createI18n, type Language } from "../src/i18n/createI18n";
+import { RgeebProvider } from "../src/providers/RgeebProvider";
+import { applyTheme, type Theme } from "../src/theme/ThemeProvider";
 import "./preview.css";
 
-type Locale = "en" | "ar";
-type ThemeName = "light" | "dark";
 type Product = "core" | "voice" | "doork" | "office";
 
-/** Applies locale direction, theme class and product accent to <html>, like a product app would. */
+const i18n = createI18n({ lng: "en", storageKey: "storybook.language" });
+
+/** Mirrors the toolbar into the real kit providers, the same way a product app is wired. */
 function RgeebShell({
   locale,
   theme,
   product,
   children,
 }: {
-  locale: Locale;
-  theme: ThemeName;
+  locale: Language;
+  theme: Theme;
   product: Product;
   children: ReactNode;
 }) {
-  useEffect(() => {
-    const root = document.documentElement;
-    root.lang = locale;
-    root.dir = locale === "ar" ? "rtl" : "ltr";
-    root.classList.toggle("dark", theme === "dark");
-    root.style.colorScheme = theme;
-    if (product === "core") root.removeAttribute("data-product");
-    else root.dataset.product = product;
-  }, [locale, theme, product]);
+  const [, rerender] = useState(0);
 
-  return <div className="bg-background text-foreground min-h-screen p-6 font-sans">{children}</div>;
+  useEffect(() => {
+    void i18n.changeLanguage(locale).then(() => rerender((n) => n + 1));
+  }, [locale]);
+
+  useEffect(() => {
+    applyTheme(theme, "storybook.theme");
+  }, [theme]);
+
+  return (
+    // key={theme} remounts ThemeProvider so useTheme() picks up the toolbar value
+    <RgeebProvider key={theme} i18n={i18n} product={product} themeStorageKey="storybook.theme">
+      <div className="bg-background text-foreground min-h-screen p-6 font-sans">{children}</div>
+    </RgeebProvider>
+  );
 }
 
 const withRgeebShell: Decorator = (Story, context) => (
   <RgeebShell
-    locale={context.globals.locale as Locale}
-    theme={context.globals.theme as ThemeName}
+    locale={context.globals.locale as Language}
+    theme={context.globals.theme as Theme}
     product={context.globals.product as Product}
   >
     <Story />

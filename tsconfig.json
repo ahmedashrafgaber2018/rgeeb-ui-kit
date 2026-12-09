@@ -8,7 +8,7 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noFallthroughCasesInSwitch": true,
-    "declaration": true,
+    "declaration": false,
     "resolveJsonModule": true,
     "isolatedModules": true,
     "esModuleInterop": true,

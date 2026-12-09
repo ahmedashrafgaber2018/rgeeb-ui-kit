@@ -23,10 +23,13 @@
       "import": "./dist/index.js"
     },
     "./tokens.css": "./dist/tokens.css",
-    "./products.css": "./dist/products.css"
+    "./products.css": "./dist/products.css",
+    "./assets/*": "./assets/*",
+    "./locales/*": "./dist/locales/*"
   },
   "files": [
-    "dist"
+    "dist",
+    "assets"
   ],
   "scripts": {
     "build": "tsup",
