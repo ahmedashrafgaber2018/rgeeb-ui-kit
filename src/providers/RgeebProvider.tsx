@@ -3,6 +3,7 @@ import { DirectionProvider } from "@radix-ui/react-direction";
 import * as React from "react";
 import { I18nextProvider } from "react-i18next";
 import type { ProductId } from "../components/brand/Logo";
+import { takePendingLanguage } from "../i18n/createI18n";
 import { Toaster } from "../components/ui/sonner";
 import { TooltipProvider } from "../components/ui/tooltip";
 import { ThemeProvider } from "../theme/ThemeProvider";
@@ -34,6 +35,9 @@ export function RgeebProvider({ i18n, product = "core", themeStorageKey, toaster
   React.useEffect(() => {
     const onChange = (next: string) => setLng(next);
     i18n.on("languageChanged", onChange);
+    // Apply the saved language now that hydration is done (see createI18n `detection`).
+    const pending = takePendingLanguage(i18n);
+    if (pending && pending !== i18n.language) void i18n.changeLanguage(pending);
     return () => i18n.off("languageChanged", onChange);
   }, [i18n]);
   const dir = i18n.dir(lng);

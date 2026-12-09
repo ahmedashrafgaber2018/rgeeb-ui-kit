@@ -1,10 +1,13 @@
 import * as React from "react";
 
-/** Reactive CSS media query. SSR-safe (false on the server). */
+/*
+ * Hydration rule for every hook below: the FIRST render must equal what the server renders,
+ * so browser-only state (matchMedia, localStorage, navigator) is read in an effect, never in useState().
+ */
+
+/** Reactive CSS media query. False on the server and on the first client render. */
 export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = React.useState(() =>
-    typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia(query).matches : false,
-  );
+  const [matches, setMatches] = React.useState(false);
   React.useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
     const media = window.matchMedia(query);
@@ -63,7 +66,10 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, (v: T | ((
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
-  const [value, setValue] = React.useState<T>(read);
+  const [value, setValue] = React.useState<T>(initialValue);
+  React.useEffect(() => {
+    setValue(read());
+  }, [read]);
 
   const set = React.useCallback(
     (next: T | ((prev: T) => T)) => {
@@ -103,8 +109,10 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, (v: T | ((
 
 /** Tracks navigator.onLine. */
 export function useOnlineStatus(): boolean {
-  const [online, setOnline] = React.useState(() => (typeof navigator === "undefined" ? true : navigator.onLine));
+  // Node 22 has a global `navigator` without `onLine`, so never read it during render.
+  const [online, setOnline] = React.useState(true);
   React.useEffect(() => {
+    setOnline(navigator.onLine !== false);
     const up = () => setOnline(true);
     const down = () => setOnline(false);
     window.addEventListener("online", up);

@@ -12,3 +12,6 @@
   - `AppShell` (collapsible navy sidebar, mobile sheet, permission-filtered nav), page patterns and `ImageLightbox`.
   - `createI18n` + `RgeebProvider` with Arabic/English kit messages; theme and language init scripts.
   - Generic permissions (`PermissionProvider`, `usePermission`, `useCan`, `<Can>`) and shared hooks.
+  - `@ahmedashrafgaber2018/ui/server` entry for React Server Components (init scripts, `cn`, formatters, `hasPermission`).
+  - SSR-safe hydration: saved language/theme are applied after mount, browser-only hooks never read during render.
+  - Verified in a Next.js 15 App Router pilot (build, AR/EN, dark mode, reload persistence, no hydration errors).

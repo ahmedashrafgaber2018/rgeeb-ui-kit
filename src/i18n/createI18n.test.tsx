@@ -1,4 +1,5 @@
-import { act, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
+import { RgeebProvider } from "../providers/RgeebProvider";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
@@ -28,8 +29,21 @@ describe("createI18n", () => {
 
   it("reads the stored language when lng is not given", () => {
     localStorage.setItem("stored.lang", "ar");
-    const i18n = createI18n({ storageKey: "stored.lang", syncDocument: false });
+    const i18n = createI18n({ storageKey: "stored.lang", syncDocument: false, detection: "immediate" });
     expect(i18n.language).toBe("ar");
+  });
+
+  it("defers the stored language until RgeebProvider mounts (SSR-safe hydration)", async () => {
+    localStorage.setItem("ssr.lang", "ar");
+    const i18n = createI18n({ storageKey: "ssr.lang" });
+    expect(i18n.language).toBe("en");
+    render(
+      <RgeebProvider i18n={i18n} toaster={false}>
+        <span>x</span>
+      </RgeebProvider>,
+    );
+    await waitFor(() => expect(i18n.language).toBe("ar"));
+    expect(document.documentElement.dir).toBe("rtl");
   });
 
   it("deep merges without mutating inputs", () => {

@@ -49,11 +49,15 @@ Peer dependencies: `react@19`, `react-dom@19`, `tailwindcss@4`, `i18next`, `reac
 
 Copy the logos once: `cp node_modules/@rgeeb/ui/assets/logo-*.png public/`.
 
+> [!NOTE]
+> Use `@rgeeb/ui/server` for anything you call in a **server** component (`getThemeInitScript`,
+> `getLanguageInitScript`, `cn`, formatters, `hasPermission`). The main entry is `"use client"`.
+
 ## 3. Root layout (Next.js App Router)
 
 ```tsx
 // src/app/layout.tsx
-import { getLanguageInitScript, getThemeInitScript } from "@rgeeb/ui";
+import { getLanguageInitScript, getThemeInitScript } from "@rgeeb/ui/server";
 import { Cairo, Inter } from "next/font/google";
 import { Providers } from "./providers";
 import "./globals.css";
@@ -63,7 +67,7 @@ const cairo = Cairo({ subsets: ["arabic"], variable: "--font-cairo" });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-product="doork" suppressHydrationWarning className={`${inter.variable} ${cairo.variable}`}>
+    <html lang="en" data-product="doork" data-scroll-behavior="smooth" suppressHydrationWarning className={`${inter.variable} ${cairo.variable}`}>
       <head>
         {/* apply saved theme + language before first paint (no flash, no layout flip) */}
         <script dangerouslySetInnerHTML={{ __html: getThemeInitScript({ storageKey: "doork.theme" }) }} />
@@ -93,6 +97,20 @@ export function Providers({ children }: { children: React.ReactNode }) {
     </RgeebProvider>
   );
 }
+```
+
+### SSR and the saved language
+
+`createI18n()` starts in `fallbackLng` so the first client render matches the server HTML, and
+`<RgeebProvider>` switches to the saved language right after hydration (the `<head>` script has already
+set `dir`, so the layout doesn't flip). To render Arabic directly on the server with no switch, read the
+cookie the kit writes and pass it down:
+
+```tsx
+// layout.tsx (server)
+const lang = (await cookies()).get("doork.language")?.value === "ar" ? "ar" : "en";
+// <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}> … <Providers lang={lang}>
+// providers.tsx: const i18n = useMemo(() => createI18n({ lng: lang, … }), [lang]);
 ```
 
 ## 4. Login page

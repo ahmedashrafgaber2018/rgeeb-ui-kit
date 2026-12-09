@@ -5,17 +5,20 @@ const CSS_FILES = ["tokens.css", "products.css"];
 const USE_CLIENT = '"use client";\n';
 
 export default defineConfig({
-  entry: { index: "src/index.ts" },
+  // index  → client components (gets "use client")
+  // server → pure helpers safe in React Server Components (no directive)
+  entry: { index: "src/index.ts", server: "src/server.ts" },
   format: ["esm"],
   dts: true,
   clean: true,
+  // No shared chunks: a chunk imported by both entries would otherwise lose the client directive.
+  splitting: false,
   sourcemap: false,
   treeshake: true,
   target: "es2022",
   external: ["react", "react-dom", "react/jsx-runtime", "next", "i18next", "react-i18next"],
   async onSuccess() {
-    // The bundler strips module-level directives, so add "use client" back after bundling.
-    // Every export is a client component (hooks, context, Radix), so the whole entry is client-only.
+    // The bundler strips module-level directives, so add "use client" back to the client entry only.
     const entry = "dist/index.js";
     const code = readFileSync(entry, "utf8");
     if (!code.startsWith(USE_CLIENT)) writeFileSync(entry, USE_CLIENT + code);

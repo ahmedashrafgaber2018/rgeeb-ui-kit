@@ -7,7 +7,7 @@ import "./preview.css";
 
 type Product = "core" | "voice" | "doork" | "office";
 
-const i18n = createI18n({ lng: "en", storageKey: "storybook.language" });
+const i18n = createI18n({ lng: "en", storageKey: "storybook.language", detection: "immediate" });
 
 /** Mirrors the toolbar into the real kit providers, the same way a product app is wired. */
 function RgeebShell({
@@ -27,9 +27,8 @@ function RgeebShell({
     void i18n.changeLanguage(locale).then(() => rerender((n) => n + 1));
   }, [locale]);
 
-  useEffect(() => {
-    applyTheme(theme, "storybook.theme");
-  }, [theme]);
+  // Applied during render (not in an effect) so ThemeProvider's mount effect already sees it.
+  if (typeof document !== "undefined") applyTheme(theme, "storybook.theme");
 
   return (
     // key={theme} remounts ThemeProvider so useTheme() picks up the toolbar value

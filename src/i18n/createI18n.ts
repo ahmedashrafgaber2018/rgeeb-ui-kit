@@ -2,12 +2,12 @@ import i18next, { type i18n as I18nInstance, type Resource } from "i18next";
 import { initReactI18next } from "react-i18next";
 import ar from "./locales/ar.json";
 import en from "./locales/en.json";
+import { getDirection, getLanguageInitScript, isRtlLanguage, LANGUAGE_STORAGE_KEY } from "../lib/init-scripts";
 
 export const SUPPORTED_LANGUAGES = ["en", "ar"] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
-/** Default localStorage + cookie key. Products may pass their own (e.g. "doork.language"). */
-export const LANGUAGE_STORAGE_KEY = "rgeeb.language";
+export { getDirection, getLanguageInitScript, isRtlLanguage, LANGUAGE_STORAGE_KEY };
 
 /** Messages that ship with the kit (`common.*`, `auth.*`, `products.*`). */
 export const kitMessages = { en, ar } as const;
@@ -26,14 +26,6 @@ export function mergeMessages(base: Messages, override: Messages = {}): Messages
     out[key] = isPlainObject(current) && isPlainObject(value) ? mergeMessages(current, value) : value;
   }
   return out;
-}
-
-export function isRtlLanguage(lng?: string | null): boolean {
-  return !!lng && lng.toLowerCase().startsWith("ar");
-}
-
-export function getDirection(lng?: string | null): "rtl" | "ltr" {
-  return isRtlLanguage(lng) ? "rtl" : "ltr";
 }
 
 function readCookie(name: string): string | undefined {
@@ -70,19 +62,6 @@ export function applyLanguage(lng: string, storageKey = LANGUAGE_STORAGE_KEY) {
   document.cookie = `${storageKey}=${lng}; path=/; max-age=31536000; samesite=lax`;
 }
 
-/**
- * Inline script for <head> that sets lang/dir before first paint (no layout flip on load).
- * Usage (Next.js): <script dangerouslySetInnerHTML={{ __html: getLanguageInitScript() }} />
- */
-export function getLanguageInitScript({
-  storageKey = LANGUAGE_STORAGE_KEY,
-  fallback = "en",
-}: { storageKey?: string; fallback?: Language } = {}): string {
-  return `(function(){try{var l=localStorage.getItem(${JSON.stringify(storageKey)})||${JSON.stringify(
-    fallback,
-  )};l=l.slice(0,2);var r=document.documentElement;r.lang=l;r.dir=l==="ar"?"rtl":"ltr";}catch(e){}})();`;
-}
-
 export interface CreateI18nOptions {
   /** The product's own messages, e.g. `{ en: { doork: {...} }, ar: { doork: {...} } }`. Merged over the kit's. */
   resources?: Partial<Record<Language, Messages>>;
@@ -92,6 +71,25 @@ export interface CreateI18nOptions {
   storageKey?: string;
   /** Keep <html lang/dir> and storage in sync with `changeLanguage`. Default true. */
   syncDocument?: boolean;
+  /**
+   * When to apply the language saved in localStorage/cookie (only used when `lng` is not given):
+   * - "after-hydration" (default, for SSR apps): start in `fallbackLng` so the first client render matches
+   *   the server HTML, then <RgeebProvider> switches to the saved language right after mount.
+   *   To avoid even that switch, read the cookie on the server and pass `lng`.
+   * - "immediate": use the saved language from the start (client-only apps, Storybook, tests).
+   */
+  detection?: "after-hydration" | "immediate";
+}
+
+/** The saved language that <RgeebProvider> applies after hydration (see `detection`). */
+export const PENDING_LANGUAGE = Symbol.for("rgeeb.pendingLanguage");
+type WithPending = I18nInstance & { [PENDING_LANGUAGE]?: Language };
+
+export function takePendingLanguage(i18n: I18nInstance): Language | undefined {
+  const inst = i18n as WithPending;
+  const pending = inst[PENDING_LANGUAGE];
+  delete inst[PENDING_LANGUAGE];
+  return pending;
 }
 
 /**
@@ -107,14 +105,18 @@ export function createI18n({
   fallbackLng = "en",
   storageKey = LANGUAGE_STORAGE_KEY,
   syncDocument = true,
+  detection = "after-hydration",
 }: CreateI18nOptions = {}): I18nInstance {
-  const instance = i18next.createInstance();
+  const instance = i18next.createInstance() as WithPending;
   const merged: Resource = {};
   for (const l of SUPPORTED_LANGUAGES) {
     merged[l] = { translation: mergeMessages(kitMessages[l] as Messages, resources[l]) as Resource[string]["translation"] };
   }
 
-  const initial = lng ?? readStoredLanguage(storageKey, fallbackLng);
+  const stored = lng ? undefined : readStoredLanguage(storageKey, fallbackLng);
+  const deferred = !lng && detection === "after-hydration";
+  const initial = lng ?? (deferred ? fallbackLng : (stored ?? fallbackLng));
+  if (deferred && stored && stored !== initial) instance[PENDING_LANGUAGE] = stored;
 
   void instance.use(initReactI18next).init({
     resources: merged,
@@ -127,7 +129,8 @@ export function createI18n({
   });
 
   if (syncDocument) {
-    applyLanguage(initial, storageKey);
+    // In deferred mode the <head> init script already set lang/dir; don't flip it back before hydration.
+    if (!deferred || !stored || stored === initial) applyLanguage(initial, storageKey);
     instance.on("languageChanged", (next) => applyLanguage(next, storageKey));
   }
 

@@ -1,7 +1,7 @@
 import * as React from "react";
+import { getThemeInitScript, THEME_STORAGE_KEY, type ThemePreference } from "../lib/init-scripts";
 
 export type Theme = "light" | "dark";
-export type ThemePreference = Theme | "system";
 
 export interface ThemeContextValue {
   theme: Theme;
@@ -11,8 +11,7 @@ export interface ThemeContextValue {
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
 
-/** Default storage key. Products may pass their own (e.g. "doork.theme"). */
-export const THEME_STORAGE_KEY = "rgeeb.theme";
+export { getThemeInitScript, THEME_STORAGE_KEY, type ThemePreference };
 
 export function readAppliedTheme(): Theme {
   if (typeof document === "undefined") return "light";
@@ -35,19 +34,6 @@ export function applyTheme(theme: Theme, storageKey: string = THEME_STORAGE_KEY)
   document.cookie = `${storageKey}=${theme}; path=/; max-age=31536000; samesite=lax`;
 }
 
-/**
- * Inline script for <head> that applies the stored theme before first paint (no flash).
- * Usage (Next.js): <script dangerouslySetInnerHTML={{ __html: getThemeInitScript() }} />
- */
-export function getThemeInitScript({
-  storageKey = THEME_STORAGE_KEY,
-  defaultTheme = "system",
-}: { storageKey?: string; defaultTheme?: ThemePreference } = {}): string {
-  return `(function(){try{var s=localStorage.getItem(${JSON.stringify(storageKey)});var d=${JSON.stringify(
-    defaultTheme,
-  )};var dark=s?s==="dark":d==="system"?window.matchMedia("(prefers-color-scheme: dark)").matches:d==="dark";var r=document.documentElement;r.classList.toggle("dark",dark);r.style.colorScheme=dark?"dark":"light";}catch(e){}})();`;
-}
-
 export interface ThemeProviderProps {
   children: React.ReactNode;
   /** localStorage + cookie key. Default: "rgeeb.theme". */
@@ -57,10 +43,12 @@ export interface ThemeProviderProps {
 }
 
 export function ThemeProvider({ children, storageKey = THEME_STORAGE_KEY, defaultTheme }: ThemeProviderProps) {
-  const [theme, setThemeState] = React.useState<Theme>(() => {
-    const applied = readAppliedTheme();
-    return applied === "light" && defaultTheme ? defaultTheme : applied;
-  });
+  // Start from a value the server can also render ("light"/defaultTheme) so hydration matches,
+  // then pick up what the <head> init script applied to <html>.
+  const [theme, setThemeState] = React.useState<Theme>(defaultTheme ?? "light");
+  React.useEffect(() => {
+    setThemeState(readAppliedTheme());
+  }, []);
 
   const setTheme = React.useCallback(
     (t: Theme) => {
