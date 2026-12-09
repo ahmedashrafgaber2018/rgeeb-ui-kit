@@ -49,22 +49,44 @@ export function LoginForm({
   const [errors, setErrors] = React.useState<{ email?: string; password?: string; form?: string }>({});
   const [loading, setLoading] = React.useState(false);
   const [challenge, setChallenge] = React.useState<{ token: string; sentTo?: string } | null>(null);
+  const emailRef = React.useRef<HTMLInputElement>(null);
+  const passwordRef = React.useRef<HTMLInputElement>(null);
   const Link = LinkComponent;
 
-  const validate = () => {
+  /** Sync DOM values from browser password-manager autofill into React state. */
+  const syncAutofill = React.useCallback(() => {
+    const domEmail = emailRef.current?.value;
+    const domPassword = passwordRef.current?.value;
+    if (typeof domEmail === "string" && domEmail !== email) {
+      setEmail(domEmail);
+      if (domEmail) setErrors((p) => ({ ...p, email: undefined }));
+    }
+    if (typeof domPassword === "string" && domPassword !== password) {
+      setPassword(domPassword);
+      if (domPassword) setErrors((p) => ({ ...p, password: undefined }));
+    }
+  }, [email, password]);
+
+  const validate = (currentEmail: string, currentPassword: string) => {
     const next: typeof errors = {};
-    if (!isValidEmail(email)) next.email = t("auth.login.emailError");
-    if (password.length < MIN_PASSWORD_LENGTH) next.password = t("auth.login.passwordError");
+    if (!isValidEmail(currentEmail)) next.email = t("auth.login.emailError");
+    if (currentPassword.length < MIN_PASSWORD_LENGTH) next.password = t("auth.login.passwordError");
     setErrors(next);
     return Object.keys(next).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (loading || !validate()) return;
+    // Always read directly from the DOM refs first so browser autofill (saved email + password)
+    // is never stale when React's onChange hasn't fired for the autofilled password field.
+    const currentEmail = (emailRef.current?.value ?? email).trim();
+    const currentPassword = passwordRef.current?.value ?? password;
+    if (currentEmail !== email) setEmail(currentEmail);
+    if (currentPassword !== password) setPassword(currentPassword);
+    if (loading || !validate(currentEmail, currentPassword)) return;
     setLoading(true);
     try {
-      const res = await onSubmit({ email: email.trim(), password, remember });
+      const res = await onSubmit({ email: currentEmail, password: currentPassword, remember });
       if (res.status === "ok") {
         onSuccess();
       } else if (res.status === "2fa") {
@@ -98,12 +120,14 @@ export function LoginForm({
   }
 
   return (
-    <form noValidate onSubmit={(e) => void handleSubmit(e)}>
+    <form noValidate method="post" autoComplete="on" onSubmit={(e) => void handleSubmit(e)}>
       <AuthHeading title={t("auth.login.welcome")} subtitle={t("auth.login.subtitle")} />
       <FormAlert>{errors.form}</FormAlert>
 
       <div className="space-y-5">
         <AuthField
+          ref={emailRef}
+          id="login-email"
           label={t("auth.login.emailLabel")}
           icon={<Mail />}
           type="email"
@@ -112,12 +136,24 @@ export function LoginForm({
           placeholder={t("auth.login.emailPlaceholder")}
           value={email}
           error={errors.email}
+          onAnimationStart={(e) => {
+            if (e.animationName === "rgeeb-autofill-start") syncAutofill();
+          }}
+          onInput={(e) => {
+            const v = e.currentTarget.value;
+            if (v !== email) setEmail(v);
+            // When Chrome autofills a saved email, it also updates the password field right after.
+            queueMicrotask(syncAutofill);
+          }}
           onChange={(e) => {
             setEmail(e.target.value);
             setErrors((p) => ({ ...p, email: undefined }));
+            queueMicrotask(syncAutofill);
           }}
         />
         <PasswordField
+          ref={passwordRef}
+          id="login-password"
           label={t("auth.login.passwordLabel")}
           icon={<Lock />}
           name="password"
@@ -127,11 +163,18 @@ export function LoginForm({
           error={errors.password}
           labelAside={
             forgotPasswordHref ? (
-              <Link href={forgotPasswordHref} className="text-primary text-[13px] font-semibold hover:underline">
+              <Link href={forgotPasswordHref} className="text-brand-orange text-[13px] font-semibold hover:underline">
                 {t("auth.login.forgotPassword")}
               </Link>
             ) : undefined
           }
+          onAnimationStart={(e) => {
+            if (e.animationName === "rgeeb-autofill-start") syncAutofill();
+          }}
+          onInput={(e) => {
+            const v = e.currentTarget.value;
+            if (v !== password) setPassword(v);
+          }}
           onChange={(e) => {
             setPassword(e.target.value);
             setErrors((p) => ({ ...p, password: undefined }));

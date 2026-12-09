@@ -84,11 +84,16 @@
 }
 
 :root {
-  /* Brand */
-  --brand-orange: oklch(0.78 0.175 60); /* ~#FF9500 */
-  --brand-orange-dark: oklch(0.72 0.18 50); /* ~#FF7A00 */
-  --brand-navy: oklch(0.32 0.06 255); /* ~#1F3A5F */
-  --brand-navy-light: oklch(0.42 0.08 255); /* ~#2D5A8C */
+  /* Brand — aligned with legacy Rgeeb auth & dashboard spec */
+  --brand-orange: oklch(0.705 0.191 47.6); /* #F97316 */
+  --brand-orange-dark: oklch(0.646 0.222 41.1); /* #EA580C */
+  --brand-navy: oklch(0.326 0.053 263); /* #263450 */
+  --brand-navy-light: oklch(0.42 0.08 255); /* #2D5A8C */
+
+  /* Auth page surfaces — exact match to legacy LoginView */
+  --auth-page-bg: #ede8e0;
+  --auth-input-bg: #f9fafb;
+  --auth-input-border: #e5e7eb;
 
   /* Product accent — overridden per product in products.css */
   --product-accent: var(--brand-orange);
@@ -103,7 +108,7 @@
   --popover-foreground: oklch(0.22 0.04 255);
 
   --primary: var(--brand-orange);
-  --primary-foreground: oklch(0.18 0.03 255);
+  --primary-foreground: oklch(0.99 0 0);
 
   --secondary: oklch(0.96 0.01 250);
   --secondary-foreground: var(--brand-navy);
@@ -148,13 +153,18 @@
   --background: oklch(0.367 0.055 261); /* #2E3F5C — page bg */
   --foreground: oklch(0.97 0.005 80);
 
+  /* Auth page surfaces (dark) — exact match to legacy LoginView */
+  --auth-page-bg: #1c2d45;
+  --auth-input-bg: #263450;
+  --auth-input-border: #334155;
+
   --card: oklch(0.399 0.062 262); /* #354769 — cards, panels */
   --card-foreground: oklch(0.97 0.005 80);
   --popover: oklch(0.399 0.062 262);
   --popover-foreground: oklch(0.97 0.005 80);
 
   --primary: var(--brand-orange);
-  --primary-foreground: oklch(0.18 0.03 255);
+  --primary-foreground: oklch(0.99 0 0);
 
   --secondary: oklch(0.448 0.063 261); /* #415578 — secondary surfaces */
   --secondary-foreground: oklch(0.97 0.005 80);
@@ -222,5 +232,26 @@
   }
   [dir="rtl"] {
     --progress-dir: 1;
+  }
+
+  /* Browser autofill detection + theme-consistent styling (no harsh Chrome blue box) */
+  @keyframes rgeeb-autofill-start {
+    from {
+      opacity: 0.999;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    animation-name: rgeeb-autofill-start;
+    animation-duration: 0.01s;
+    -webkit-text-fill-color: var(--foreground);
+    -webkit-box-shadow: 0 0 0 1000px var(--auth-input-bg) inset;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: var(--foreground);
   }
 }

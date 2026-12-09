@@ -84,36 +84,36 @@ export function AuthHero({ product = "core", headline, highlight, description, i
   ];
 
   return (
-    <div className="bg-sidebar text-sidebar-foreground relative flex h-full flex-col justify-between gap-10 overflow-hidden p-10 xl:p-12">
-      {/* grid + glow */}
+    <div className="relative flex h-full flex-col justify-between gap-10 overflow-hidden bg-[linear-gradient(160deg,#243552_0%,#263450_45%,#1c2d45_100%)] p-10 text-white xl:p-12">
+      {/* dotted grid + warm glow */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:32px_32px]"
+        className="pointer-events-none absolute inset-0 [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.05)_1px,transparent_0)] [background-size:32px_32px]"
       />
       <div
         aria-hidden
-        className="bg-product-accent pointer-events-none absolute -top-24 -end-24 size-80 rounded-full opacity-25 blur-3xl"
+        className="bg-brand-orange pointer-events-none absolute -bottom-24 -end-24 size-96 rounded-full opacity-20 blur-3xl"
       />
 
       <BrandMark product={product} className="relative" />
 
       <div className="relative space-y-4">
-        <h2 className="text-4xl leading-tight font-extrabold xl:text-[44px]">
+        <h2 className="text-4xl leading-tight font-extrabold text-white xl:text-[42px]">
           {headline ?? copy.headline}
           <br />
-          <em className="text-product-accent not-italic">{highlight ?? copy.highlight}</em>
+          <em className="text-brand-orange not-italic">{highlight ?? copy.highlight}</em>
         </h2>
-        <p className="max-w-sm text-[15px] leading-relaxed text-white/65">{description ?? copy.desc}</p>
+        <p className="max-w-sm text-[14.5px] leading-relaxed text-white/60">{description ?? copy.desc}</p>
       </div>
 
       <div className="relative mx-auto grid h-56 w-full max-w-xs place-items-center">
         <StatusBadge dotClass="bg-status-success text-status-success" className="start-0 top-2">
           {t("auth.brand.protected")}
         </StatusBadge>
-        <StatusBadge dotClass="bg-product-accent text-product-accent" className="end-0 top-2 hidden xl:flex">
+        <StatusBadge dotClass="bg-brand-orange text-brand-orange" className="end-0 top-2 hidden xl:flex">
           <bdi dir="ltr">256-bit SSL</bdi>
         </StatusBadge>
-        {illustration ?? <ShieldIllustration className="h-44 w-auto" />}
+        {illustration ?? <ShieldIllustration className="text-brand-orange h-44 w-auto" />}
         <StatusBadge dotClass="bg-status-info text-status-info" className="start-3 bottom-2">
           {t("auth.brand.monitor")}
         </StatusBadge>
@@ -122,10 +122,10 @@ export function AuthHero({ product = "core", headline, highlight, description, i
       <div className="relative grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
         {items.map((s) => (
           <div key={s.label}>
-            <div className="text-xl font-bold">
+            <div className="text-brand-orange text-xl font-extrabold">
               <bdi dir="ltr">{s.value}</bdi>
             </div>
-            <div className="text-xs text-white/55">{s.label}</div>
+            <div className="text-xs text-white/50">{s.label}</div>
           </div>
         ))}
       </div>
@@ -150,15 +150,12 @@ export function AuthLayout({ children, hideControls, topBarActions, className, .
   return (
     <div
       className={cn(
-        "bg-background relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-20 sm:px-6",
+        "relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[var(--auth-page-bg)] px-4 py-20 sm:px-6",
+        "bg-[radial-gradient(ellipse_80%_60%_at_70%_-10%,rgba(249,115,22,0.12)_0%,transparent_60%),radial-gradient(ellipse_60%_50%_at_20%_110%,rgba(15,30,58,0.08)_0%,transparent_60%)]",
+        "dark:bg-[radial-gradient(ellipse_80%_60%_at_70%_-10%,rgba(249,115,22,0.18)_0%,transparent_60%),radial-gradient(ellipse_60%_50%_at_20%_110%,rgba(15,30,58,0.5)_0%,transparent_60%)]",
         className,
       )}
     >
-      <div
-        aria-hidden
-        className="bg-product-accent pointer-events-none absolute -top-40 start-1/2 size-[36rem] -translate-x-1/2 rounded-full opacity-[0.08] blur-3xl rtl:translate-x-1/2"
-      />
-
       {!hideControls && (
         <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-4 py-4 sm:px-8">
           <BrandMark product={hero.product} className="lg:invisible" />
@@ -170,7 +167,7 @@ export function AuthLayout({ children, hideControls, topBarActions, className, .
         </div>
       )}
 
-      <div className="bg-card relative grid w-full max-w-[1080px] overflow-hidden rounded-[28px] border shadow-2xl shadow-black/10 lg:min-h-[640px] lg:grid-cols-[1fr_1.05fr] dark:shadow-black/40">
+      <div className="bg-card relative grid w-full max-w-[1040px] overflow-hidden rounded-[28px] border border-border/60 shadow-[0_24px_64px_rgba(15,30,58,0.13),0_4px_16px_rgba(15,30,58,0.06)] lg:min-h-[630px] lg:grid-cols-[0.95fr_1.05fr] dark:bg-[#2e3f5c] dark:shadow-[0_32px_80px_rgba(0,0,0,0.6),0_4px_16px_rgba(0,0,0,0.4)]">
         <div className="hidden lg:block">
           <AuthHero {...hero} />
         </div>

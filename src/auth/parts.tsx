@@ -84,8 +84,8 @@ export const AuthField = React.forwardRef<HTMLInputElement, AuthFieldProps>(
             aria-invalid={!!error || undefined}
             aria-describedby={error ? errorId : undefined}
             className={cn(
-              "bg-muted/40 h-13 rounded-xl border-2 text-[15px] shadow-none md:text-[15px]",
-              "focus-visible:border-ring focus-visible:ring-ring/25 focus-visible:ring-4",
+              "h-13 rounded-xl border-2 border-[var(--auth-input-border)] bg-[var(--auth-input-bg)] text-[15px] font-medium text-foreground shadow-none md:text-[15px]",
+              "focus-visible:border-brand-orange focus-visible:ring-brand-orange/20 focus-visible:ring-4",
               icon && "ps-12",
               endAdornment && "pe-12",
               error && "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/20",
@@ -114,6 +114,7 @@ export const PasswordField = React.forwardRef<HTMLInputElement, Omit<AuthFieldPr
         endAdornment={
           <button
             type="button"
+            tabIndex={-1}
             onClick={() => setVisible((v) => !v)}
             className="text-muted-foreground hover:text-foreground rounded-md p-1.5 transition-colors"
             aria-label={visible ? t("auth.login.hidePassword") : t("auth.login.showPassword")}
@@ -161,7 +162,7 @@ export function SubmitButton({ loading, children, className, ...props }: ButtonP
       disabled={loading || props.disabled}
       aria-busy={loading || undefined}
       className={cn(
-        "h-14 w-full rounded-xl text-[15.5px] font-semibold shadow-lg shadow-primary/25 hover:-translate-y-px hover:shadow-xl hover:shadow-primary/30",
+        "h-14 w-full rounded-xl border-0 bg-[linear-gradient(135deg,#f97316_0%,#ea580c_100%)] text-[15.5px] font-bold text-white shadow-[0_8px_24px_rgba(249,115,22,0.38)] transition-all hover:-translate-y-0.5 hover:bg-[linear-gradient(135deg,#f97316_0%,#ea580c_100%)] hover:shadow-[0_14px_32px_rgba(249,115,22,0.48)]",
         className,
       )}
       {...props}

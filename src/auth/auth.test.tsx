@@ -109,6 +109,36 @@ describe("LoginForm", () => {
     expect(document.documentElement.dir).toBe("rtl");
     expect(screen.queryByText("Welcome back")).not.toBeInTheDocument();
   });
+
+  it("reads browser-autofilled email and password directly from DOM inputs on submit", async () => {
+    const onSubmit = vi.fn().mockResolvedValue({ status: "ok" });
+    const onSuccess = vi.fn();
+    renderWithKit(<LoginForm onSubmit={onSubmit} onSuccess={onSuccess} />);
+    const emailInput = screen.getByLabelText("Email address") as HTMLInputElement;
+    const passwordInput = screen.getByLabelText("Password") as HTMLInputElement;
+
+    // Simulate Chrome autofill mutating DOM values without triggering React onChange
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(
+      emailInput,
+      "saved@rgeeb.com",
+    );
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(
+      passwordInput,
+      "SavedPass123!",
+    );
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+
+    await waitFor(() =>
+      expect(onSubmit).toHaveBeenCalledWith({
+        email: "saved@rgeeb.com",
+        password: "SavedPass123!",
+        remember: false,
+      }),
+    );
+    await waitFor(() => expect(onSuccess).toHaveBeenCalledOnce());
+  });
 });
 
 describe("OtpForm", () => {
