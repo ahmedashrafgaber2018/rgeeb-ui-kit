@@ -1,0 +1,32 @@
+/*
+ * @rgeeb/ui — product accents
+ *
+ * Set `data-product` on <html> (or any wrapper) to pick the product's accent.
+ * The orange CTA and navy sidebar stay the same so every product still reads as Rgeeb;
+ * only the accent (charts, active nav, login hero, wordmark) changes.
+ */
+
+[data-product="voice"] {
+  --product-accent: oklch(0.75 0.17 55); /* amber */
+  --product-accent-foreground: oklch(0.18 0.03 255);
+}
+
+[data-product="doork"] {
+  --product-accent: oklch(0.56 0.2 295); /* violet */
+  --product-accent-foreground: oklch(0.99 0 0);
+}
+
+[data-product="office"] {
+  --product-accent: oklch(0.6 0.2 18); /* rose */
+  --product-accent-foreground: oklch(0.99 0 0);
+}
+
+.dark[data-product="doork"],
+.dark [data-product="doork"] {
+  --product-accent: oklch(0.66 0.19 295);
+}
+
+.dark[data-product="office"],
+.dark [data-product="office"] {
+  --product-accent: oklch(0.68 0.18 18);
+}
