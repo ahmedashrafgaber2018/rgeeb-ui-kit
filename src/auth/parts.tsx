@@ -5,6 +5,7 @@ import { Button, type ButtonProps } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { cn } from "../lib/cn";
+import { formatTimer } from "../lib/format";
 import { getPasswordStrength, STRENGTH_LABEL_KEYS } from "./validation";
 
 export function AuthHeading({ title, subtitle, icon }: { title: string; subtitle?: React.ReactNode; icon?: React.ReactNode }) {
@@ -201,7 +202,5 @@ export function useCountdown(seconds: number) {
 }
 
 export function formatClock(totalSeconds: number): string {
-  const m = Math.floor(totalSeconds / 60);
-  const s = totalSeconds % 60;
-  return `${m}:${String(s).padStart(2, "0")}`;
+  return formatTimer(totalSeconds, false);
 }

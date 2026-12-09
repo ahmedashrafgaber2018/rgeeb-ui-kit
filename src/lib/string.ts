@@ -39,6 +39,18 @@ export function getInitials(name?: string, maxChars = 2): string {
 }
 
 /**
+ * Unicode/Arabic-safe 1–2 character initials for an avatar fallback.
+ */
+export function initialsOf(name: string | null | undefined, fallback = "?"): string {
+  if (!name) return fallback;
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return fallback;
+  const first = Array.from(parts[0]!)[0] ?? "";
+  const last = parts.length > 1 ? (Array.from(parts[parts.length - 1]!)[0] ?? "") : "";
+  return (first + last).toUpperCase() || fallback;
+}
+
+/**
  * Escape HTML special characters for safe markup or XML insertion.
  */
 export function escapeHtml(value: unknown): string {

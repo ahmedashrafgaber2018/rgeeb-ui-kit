@@ -116,6 +116,17 @@ export function safeUrl(u?: string | null): string | undefined {
 }
 
 /**
+ * Format a countdown or elapsed timer in seconds as `M:SS` or `MM:SS`.
+ */
+export function formatTimer(totalSeconds: number | null | undefined, padMinutes = false): string {
+  const s = Math.max(0, Math.floor(totalSeconds ?? 0));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  const minPart = padMinutes ? String(m).padStart(2, "0") : String(m);
+  return `${minPart}:${String(rem).padStart(2, "0")}`;
+}
+
+/**
  * Normalizes Eastern Arabic (٠-٩) and Persian (۰-۹) digits to standard ASCII (0-9).
  */
 export function normalizeDigits(str: string): string {
