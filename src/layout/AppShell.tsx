@@ -326,11 +326,13 @@ export function AppShell({
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "bg-sidebar text-sidebar-foreground border-sidebar-border sticky top-0 hidden h-dvh shrink-0 border-e transition-[width] duration-200 md:block",
+          "bg-sidebar text-sidebar-foreground border-sidebar-border hidden shrink-0 self-stretch border-e transition-[width] duration-200 md:block",
           collapsed ? "w-[72px]" : "w-64",
         )}
       >
-        {sidebarBody({ collapsed })}
+        <div className="sticky top-0 h-dvh">
+          {sidebarBody({ collapsed })}
+        </div>
       </aside>
 
       {/* Mobile sidebar */}
