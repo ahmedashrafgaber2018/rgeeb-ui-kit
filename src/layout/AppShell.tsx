@@ -118,15 +118,16 @@ function NavList({ groups, activeId, collapsed, LinkComponent: Link, onNavigate,
 
   const itemClass = (active: boolean) =>
     cn(
-      "group/nav relative flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors",
-      "text-sidebar-foreground/75 hover:bg-white/8 hover:text-sidebar-foreground",
+      "group/nav relative flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium transition-all duration-150",
+      "text-sidebar-foreground/75 hover:bg-sidebar-primary/15 hover:text-sidebar-foreground [&>span_svg]:text-sidebar-foreground/60 hover:[&>span_svg]:text-sidebar-foreground",
       "focus-visible:ring-sidebar-ring outline-none focus-visible:ring-2",
-      active && "bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent",
+      active &&
+        "bg-sidebar-primary/20 font-semibold text-sidebar-primary hover:bg-sidebar-primary/20 hover:text-sidebar-primary [&>span_svg]:text-sidebar-primary",
       collapsed && "justify-center px-0",
     );
 
   const indicator = (active: boolean) =>
-    active && <span aria-hidden className="bg-product-accent absolute inset-y-2 start-0 w-1 rounded-e-full" />;
+    active && <span aria-hidden className="bg-sidebar-primary absolute inset-y-2 start-0 w-1 rounded-e-full" />;
 
   const renderLeaf = (item: NavItem, nested = false) => {
     const active = item.id === activeId;

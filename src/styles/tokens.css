@@ -140,12 +140,12 @@
 
   --sidebar: var(--brand-navy);
   --sidebar-foreground: oklch(0.97 0.005 250);
-  --sidebar-primary: var(--product-accent);
-  --sidebar-primary-foreground: var(--product-accent-foreground);
-  --sidebar-accent: color-mix(in oklch, var(--product-accent) 18%, oklch(0.32 0.05 255));
-  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-primary: var(--brand-orange);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: color-mix(in srgb, var(--brand-orange) 20%, transparent);
+  --sidebar-accent-foreground: var(--brand-orange);
   --sidebar-border: oklch(0.4 0.05 255);
-  --sidebar-ring: var(--product-accent);
+  --sidebar-ring: var(--brand-orange);
 }
 
 .dark {
@@ -196,12 +196,12 @@
 
   --sidebar: oklch(0.326 0.053 263); /* #263450 — sidebar (darker) */
   --sidebar-foreground: oklch(0.97 0.005 80);
-  --sidebar-primary: var(--product-accent);
-  --sidebar-primary-foreground: var(--product-accent-foreground);
-  --sidebar-accent: color-mix(in oklch, var(--product-accent) 15%, oklch(0.399 0.062 262));
-  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-primary: var(--brand-orange);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: color-mix(in srgb, var(--brand-orange) 20%, transparent);
+  --sidebar-accent-foreground: var(--brand-orange);
   --sidebar-border: oklch(0.416 0.051 257);
-  --sidebar-ring: var(--product-accent);
+  --sidebar-ring: var(--brand-orange);
 }
 
 @layer base {
