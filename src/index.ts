@@ -69,6 +69,18 @@ export * from "./components/ui/slider";
 export * from "./components/ui/sonner";
 export * from "./components/ui/switch";
 export * from "./components/ui/table";
+export {
+  DataTable,
+  ExportCSVButton,
+  ExportPDFButton,
+  ExportExcelButton,
+} from "./components/ui/data-table";
+export type { DataTableColumn, DataTableProps, ExportBtnProps } from "./components/ui/data-table";
+export { SharedTablePaginated, SharedPagination } from "./components/SharedTablePaginated";
+export type {
+  SharedTablePaginatedProps,
+  SharedPaginationProps,
+} from "./components/SharedTablePaginated";
 export * from "./components/ui/tabs";
 export * from "./components/ui/textarea";
 export * from "./components/ui/tooltip";
