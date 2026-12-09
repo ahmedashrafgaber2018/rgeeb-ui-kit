@@ -121,9 +121,23 @@ export type {
   SearchInputProps,
 } from "./components/patterns";
 
-// Media
+// Media & Rich Controls
 export { ImageLightbox, ClickableThumbnail, lightboxSlideSrc } from "./components/ImageLightbox";
 export type { LightboxImage, ImageLightboxProps, ClickableThumbnailProps } from "./components/ImageLightbox";
+export {
+  AsyncPaginatedSelect,
+  AuthPaginatedSelect,
+  PaginatedSelect,
+  shouldCloseMenuOnScroll,
+} from "./components/AsyncPaginatedSelect";
+export type {
+  SelectOption,
+  PaginatedSelectFetcher,
+  AuthPaginatedSelectProps,
+  AsyncPaginatedSelectProps,
+} from "./components/AsyncPaginatedSelect";
+export { TruncatedTooltip } from "./components/TruncatedTooltip";
+export type { TruncatedTooltipProps } from "./components/TruncatedTooltip";
 
 // Permissions
 export { PermissionProvider, usePermission, useCan, useCanFn, Can, hasPermission } from "./permissions/permissions";
