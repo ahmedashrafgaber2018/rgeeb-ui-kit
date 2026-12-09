@@ -1,8 +1,8 @@
 import * as React from "react";
+import { Globe, Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { BrandMark, type ProductId } from "../components/brand/Logo";
-import { LanguageSwitcher } from "../components/LanguageSwitcher";
-import { ThemeToggle } from "../components/ThemeToggle";
+import { useTheme } from "../theme/ThemeProvider";
 import { cn } from "../lib/cn";
 
 /** Shield illustration from the core login, recoloured with the product accent (currentColor). */
@@ -146,6 +146,79 @@ export interface AuthLayoutProps extends AuthHeroProps {
  * Two-panel auth card used by every Rgeeb product: navy hero (product accent) + form panel.
  * The hero hides below `lg`; the layout mirrors automatically in Arabic.
  */
+function AuthTopBarPill() {
+  const { i18n } = useTranslation();
+  const { theme, setTheme } = useTheme();
+  const lang = (i18n.resolvedLanguage ?? i18n.language ?? "en").toLowerCase().startsWith("ar")
+    ? "ar"
+    : "en";
+
+  const pillBtn = (active: boolean) =>
+    cn(
+      "inline-flex items-center justify-center gap-1.5 rounded-full border-0 px-3 py-1.5 text-[13px] font-bold leading-none tracking-[0.3px] transition-all cursor-pointer",
+      active
+        ? "bg-[#F97316] text-white shadow-[0_3px_14px_rgba(249,115,22,0.45)]"
+        : "bg-transparent text-slate-500 hover:text-[#F97316] dark:text-slate-400",
+    );
+
+  const iconBtn = (active: boolean) =>
+    cn(
+      "inline-flex size-9 shrink-0 items-center justify-center rounded-full border-0 transition-all cursor-pointer",
+      active
+        ? "bg-[#F97316] text-white shadow-[0_3px_14px_rgba(249,115,22,0.45)]"
+        : "bg-transparent text-slate-500 hover:text-[#F97316] dark:text-slate-400",
+    );
+
+  return (
+    <div
+      className="flex items-center gap-0.5 rounded-full border border-[#0f1e3a]/10 bg-white/90 p-1 shadow-[0_4px_24px_rgba(0,0,0,0.14)] backdrop-blur-xl transition-colors dark:border-white/10 dark:bg-[#0f1628]/90"
+      suppressHydrationWarning
+    >
+      <button
+        type="button"
+        onClick={() => void i18n.changeLanguage("en")}
+        className={pillBtn(lang === "en")}
+        aria-label="English"
+        aria-pressed={lang === "en"}
+      >
+        <Globe className="size-3.5" />
+        EN
+      </button>
+      <button
+        type="button"
+        onClick={() => void i18n.changeLanguage("ar")}
+        className={pillBtn(lang === "ar")}
+        aria-label="العربية"
+        aria-pressed={lang === "ar"}
+      >
+        <span className="text-[15px] leading-none">ع</span>
+        AR
+      </button>
+
+      <div className="mx-1 h-5.5 w-px shrink-0 bg-[#0f1e3a]/12 dark:bg-white/12" />
+
+      <button
+        type="button"
+        onClick={() => setTheme("light")}
+        className={iconBtn(theme === "light")}
+        aria-label="Light mode"
+        aria-pressed={theme === "light"}
+      >
+        <Sun className="size-4" />
+      </button>
+      <button
+        type="button"
+        onClick={() => setTheme("dark")}
+        className={iconBtn(theme === "dark")}
+        aria-label="Dark mode"
+        aria-pressed={theme === "dark"}
+      >
+        <Moon className="size-4" />
+      </button>
+    </div>
+  );
+}
+
 export function AuthLayout({ children, hideControls, topBarActions, className, ...hero }: AuthLayoutProps) {
   return (
     <div
@@ -157,12 +230,11 @@ export function AuthLayout({ children, hideControls, topBarActions, className, .
       )}
     >
       {!hideControls && (
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-4 py-4 sm:px-8">
+        <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-4 py-4 sm:px-6">
           <BrandMark product={hero.product} className="lg:invisible" />
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             {topBarActions}
-            <LanguageSwitcher variant="toggle" />
-            <ThemeToggle />
+            <AuthTopBarPill />
           </div>
         </div>
       )}

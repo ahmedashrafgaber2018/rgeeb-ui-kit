@@ -207,8 +207,10 @@ describe("AuthLayout", () => {
       </AuthLayout>,
     );
     expect(screen.getByText("happier guests")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Change language" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Toggle theme" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "English" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "العربية" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Light mode" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Dark mode" })).toBeInTheDocument();
   });
 });
 
