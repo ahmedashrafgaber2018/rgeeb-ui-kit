@@ -1,0 +1,181 @@
+import * as React from "react";
+import { useTranslation } from "react-i18next";
+import { BrandMark, type ProductId } from "../components/brand/Logo";
+import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { ThemeToggle } from "../components/ThemeToggle";
+import { cn } from "../lib/cn";
+
+/** Shield illustration from the core login, recoloured with the product accent (currentColor). */
+export function ShieldIllustration({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 160 178"
+      fill="none"
+      aria-hidden="true"
+      className={cn("text-product-accent drop-shadow-[0_0_36px_color-mix(in_oklch,currentColor_30%,transparent)]", className)}
+    >
+      <circle cx="80" cy="94" r="72" stroke="currentColor" strokeOpacity="0.1" strokeWidth="1.5" />
+      <circle cx="80" cy="94" r="60" stroke="currentColor" strokeOpacity="0.15" strokeWidth="1.5" />
+      <path
+        d="M80 18L24 42v42c0 32 24 58 56 68 32-10 56-36 56-68V42L80 18z"
+        className="fill-sidebar"
+        stroke="currentColor"
+        strokeOpacity="0.5"
+        strokeWidth="1.5"
+      />
+      <path d="M80 30L34 50v34c0 26 19 47 46 56 27-9 46-30 46-56V50L80 30z" fill="currentColor" fillOpacity="0.08" />
+      <rect x="63" y="82" width="34" height="28" rx="6" fill="currentColor" fillOpacity="0.9" />
+      <path d="M68 82v-9a12 12 0 0124 0v9" stroke="currentColor" strokeOpacity="0.65" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="80" cy="93" r="5" fill="white" fillOpacity="0.25" />
+      <rect x="77.5" y="95" width="5" height="8" rx="2.5" fill="white" fillOpacity="0.25" />
+      <circle cx="110" cy="134" r="14" className="fill-status-success stroke-sidebar" strokeWidth="2" />
+      <path d="M104 134l5 5 8-8" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="36" cy="80" r="3" fill="currentColor" fillOpacity="0.4" />
+      <circle cx="50" cy="140" r="2.5" fill="currentColor" fillOpacity="0.3" />
+      <circle cx="124" cy="72" r="3" fill="currentColor" fillOpacity="0.4" />
+      <circle cx="115" cy="154" r="2" fill="currentColor" fillOpacity="0.25" />
+    </svg>
+  );
+}
+
+function StatusBadge({ dotClass, children, className }: { dotClass: string; children: React.ReactNode; className?: string }) {
+  return (
+    <div
+      className={cn(
+        "absolute flex items-center gap-2 rounded-full border border-white/10 bg-white/8 px-3 py-1.5 text-xs font-medium text-white/85 backdrop-blur-md",
+        className,
+      )}
+    >
+      <span className={cn("size-2 rounded-full shadow-[0_0_8px_currentColor]", dotClass)} />
+      {children}
+    </div>
+  );
+}
+
+export interface AuthHeroProps {
+  product?: ProductId;
+  /** Override the hero copy. Defaults to the product's `auth.hero.<product>` (or the core `auth.brand`) messages. */
+  headline?: React.ReactNode;
+  highlight?: React.ReactNode;
+  description?: React.ReactNode;
+  /** Replace the shield illustration. */
+  illustration?: React.ReactNode;
+  stats?: Array<{ value: string; label: string }>;
+}
+
+export function AuthHero({ product = "core", headline, highlight, description, illustration, stats }: AuthHeroProps) {
+  const { t } = useTranslation();
+  const copy =
+    product === "core"
+      ? {
+          headline: `${t("auth.brand.headline0")} ${t("auth.brand.headline1")}`,
+          highlight: t("auth.brand.priority"),
+          desc: t("auth.brand.desc"),
+        }
+      : {
+          headline: t(`auth.hero.${product}.headline`),
+          highlight: t(`auth.hero.${product}.highlight`),
+          desc: t(`auth.hero.${product}.desc`),
+        };
+  const items = stats ?? [
+    { value: "99.9%", label: t("auth.brand.uptime") },
+    { value: "24/7", label: t("auth.brand.monitor") },
+    { value: "ISO 27001", label: t("auth.brand.certified") },
+  ];
+
+  return (
+    <div className="bg-sidebar text-sidebar-foreground relative flex h-full flex-col justify-between gap-10 overflow-hidden p-10 xl:p-12">
+      {/* grid + glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:32px_32px]"
+      />
+      <div
+        aria-hidden
+        className="bg-product-accent pointer-events-none absolute -top-24 -end-24 size-80 rounded-full opacity-25 blur-3xl"
+      />
+
+      <BrandMark product={product} className="relative" />
+
+      <div className="relative space-y-4">
+        <h2 className="text-4xl leading-tight font-extrabold xl:text-[44px]">
+          {headline ?? copy.headline}
+          <br />
+          <em className="text-product-accent not-italic">{highlight ?? copy.highlight}</em>
+        </h2>
+        <p className="max-w-sm text-[15px] leading-relaxed text-white/65">{description ?? copy.desc}</p>
+      </div>
+
+      <div className="relative mx-auto grid h-56 w-full max-w-xs place-items-center">
+        <StatusBadge dotClass="bg-status-success text-status-success" className="start-0 top-2">
+          {t("auth.brand.protected")}
+        </StatusBadge>
+        <StatusBadge dotClass="bg-product-accent text-product-accent" className="end-0 top-2 hidden xl:flex">
+          256-bit SSL
+        </StatusBadge>
+        {illustration ?? <ShieldIllustration className="h-44 w-auto" />}
+        <StatusBadge dotClass="bg-status-info text-status-info" className="start-3 bottom-2">
+          {t("auth.brand.monitor")}
+        </StatusBadge>
+      </div>
+
+      <div className="relative grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
+        {items.map((s) => (
+          <div key={s.label}>
+            <div className="text-xl font-bold">{s.value}</div>
+            <div className="text-xs text-white/55">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export interface AuthLayoutProps extends AuthHeroProps {
+  children: React.ReactNode;
+  /** Hide the language/theme switches in the top bar. */
+  hideControls?: boolean;
+  /** Extra content for the top bar (inline end). */
+  topBarActions?: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Two-panel auth card used by every Rgeeb product: navy hero (product accent) + form panel.
+ * The hero hides below `lg`; the layout mirrors automatically in Arabic.
+ */
+export function AuthLayout({ children, hideControls, topBarActions, className, ...hero }: AuthLayoutProps) {
+  return (
+    <div
+      className={cn(
+        "bg-background relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-20 sm:px-6",
+        className,
+      )}
+    >
+      <div
+        aria-hidden
+        className="bg-product-accent pointer-events-none absolute -top-40 start-1/2 size-[36rem] -translate-x-1/2 rounded-full opacity-[0.08] blur-3xl rtl:translate-x-1/2"
+      />
+
+      {!hideControls && (
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-4 py-4 sm:px-8">
+          <BrandMark product={hero.product} className="lg:invisible" />
+          <div className="flex items-center gap-1">
+            {topBarActions}
+            <LanguageSwitcher variant="toggle" />
+            <ThemeToggle />
+          </div>
+        </div>
+      )}
+
+      <div className="bg-card relative grid w-full max-w-[1080px] overflow-hidden rounded-[28px] border shadow-2xl shadow-black/10 lg:min-h-[640px] lg:grid-cols-[1fr_1.05fr] dark:shadow-black/40">
+        <div className="hidden lg:block">
+          <AuthHero {...hero} />
+        </div>
+        <div className="relative flex items-center justify-center px-6 py-10 sm:px-12 lg:px-14">
+          <div className="w-full max-w-[420px]">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}

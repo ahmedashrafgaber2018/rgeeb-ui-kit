@@ -72,4 +72,29 @@ export * from "./components/ui/table";
 export * from "./components/ui/tabs";
 export * from "./components/ui/textarea";
 export * from "./components/ui/tooltip";
+export * from "./components/ui/input-otp";
 export { toast } from "sonner";
+
+// Auth screens (no API code: products pass their own callbacks)
+export { AuthLayout, AuthHero, ShieldIllustration } from "./auth/AuthLayout";
+export type { AuthLayoutProps, AuthHeroProps } from "./auth/AuthLayout";
+export { LoginForm } from "./auth/LoginForm";
+export type { LoginFormProps } from "./auth/LoginForm";
+export { OtpForm } from "./auth/OtpForm";
+export type { OtpFormProps } from "./auth/OtpForm";
+export { ForgotPasswordForm } from "./auth/ForgotPasswordForm";
+export type { ForgotPasswordFormProps } from "./auth/ForgotPasswordForm";
+export { CheckEmailNotice } from "./auth/CheckEmailNotice";
+export type { CheckEmailNoticeProps } from "./auth/CheckEmailNotice";
+export { ResetPasswordForm } from "./auth/ResetPasswordForm";
+export type { ResetPasswordFormProps, ResetPasswordValues } from "./auth/ResetPasswordForm";
+export { AuthField, PasswordField, PasswordStrengthMeter, SubmitButton, AuthHeading, FormAlert, FieldError } from "./auth/parts";
+export {
+  getPasswordStrength,
+  isPasswordLongEnough,
+  isValidEmail,
+  MIN_PASSWORD_LENGTH,
+  STRENGTH_LABEL_KEYS,
+} from "./auth/validation";
+export type { PasswordStrength } from "./auth/validation";
+export type { LoginResult, VerifyResult, ActionResult, LoginValues, LinkComponentType } from "./auth/types";

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Fails when en.json and ar.json under src/i18n/locales do not have the same keys.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dir = fileURLToPath(new URL("../src/i18n/locales/", import.meta.url));
@@ -27,7 +28,23 @@ const missingInAr = [...en.keys()].filter((k) => !ar.has(k));
 const missingInEn = [...ar.keys()].filter((k) => !en.has(k));
 const emptyAr = [...ar.entries()].filter(([, v]) => v === "").map(([k]) => k);
 
+// Every literal t("key") used in components must exist (tests and stories are skipped).
+const srcDir = fileURLToPath(new URL("../src/", import.meta.url));
+function walk(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) return walk(p);
+    return /\.tsx?$/.test(name) && !/\.(test|stories)\.tsx?$/.test(name) ? [p] : [];
+  });
+}
+const used = new Set();
+for (const file of walk(srcDir)) {
+  for (const m of readFileSync(file, "utf8").matchAll(/\bt\(\s*"([a-zA-Z0-9_.]+)"/g)) used.add(m[1]);
+}
+const unknown = [...used].filter((k) => !en.has(k));
+
 const problems = [
+  ...unknown.map((k) => `used in src but missing in en.json: ${k}`),
   ...missingInAr.map((k) => `missing in ar.json: ${k}`),
   ...missingInEn.map((k) => `missing in en.json: ${k}`),
   ...emptyAr.map((k) => `empty in ar.json: ${k}`),

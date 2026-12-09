@@ -64,7 +64,11 @@
       "strengthGood": "Good",
       "strengthStrong": "Strong",
       "noAccount": "Don’t have an account?",
-      "contactAccountManager": "Contact your Rgeeb account manager"
+      "contactAccountManager": "Contact your Rgeeb account manager",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "signInFailed": "Sign in failed. Please check your details and try again.",
+      "invalidChallenge": "Missing 2FA challenge from the server. Please sign in again."
     },
     "forgotPassword": {
       "title": "Forgot Password?",
@@ -134,7 +138,8 @@
       "invalidCode": "Please enter a valid 6-digit code",
       "wrongCode": "Invalid or expired code. Please try again.",
       "success": "Verified! Redirecting...",
-      "expired": "Code expired — please request a new one."
+      "expired": "Code expired — please request a new one.",
+      "digit": "Digit {{n}}"
     },
     "shared": {
       "emailError": "Please enter a valid email address",
@@ -142,6 +147,23 @@
       "langEn": "EN",
       "langAr": "AR",
       "securityPlatform": "Security Platform"
+    },
+    "hero": {
+      "voice": {
+        "headline": "Every call answered,",
+        "highlight": "powered by AI",
+        "desc": "AI voice agents that handle calls, bookings and follow-ups around the clock."
+      },
+      "doork": {
+        "headline": "Smarter queues,",
+        "highlight": "happier guests",
+        "desc": "Digital tickets, live boards and pager alerts for every branch."
+      },
+      "office": {
+        "headline": "Your whole team,",
+        "highlight": "in one place",
+        "desc": "Presence, rooms and collaboration for distributed teams."
+      }
     }
   },
   "products": {

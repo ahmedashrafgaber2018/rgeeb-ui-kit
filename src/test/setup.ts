@@ -16,6 +16,8 @@ globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObse
 Element.prototype.scrollIntoView ??= function scrollIntoView() {};
 Element.prototype.hasPointerCapture ??= () => false;
 Element.prototype.releasePointerCapture ??= () => {};
+// input-otp probes for password-manager badges with elementFromPoint.
+document.elementFromPoint ??= () => null;
 window.matchMedia ??= (query: string) =>
   ({
     matches: false,
