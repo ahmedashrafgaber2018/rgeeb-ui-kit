@@ -22,7 +22,17 @@
     "retry": "حاول مرة أخرى",
     "somethingWentWrong": "حدث خطأ ما",
     "offline": "أنت غير متصل بالإنترنت. قد تكون بعض البيانات قديمة.",
-    "back": "رجوع"
+    "back": "رجوع",
+    "showingOf": "عرض {{start}}–{{end}} من {{total}}",
+    "page": "صفحة",
+    "firstPage": "الصفحة الأولى",
+    "previous": "السابق",
+    "next": "التالي",
+    "lastPage": "الصفحة الأخيرة",
+    "showing": "عرض",
+    "of": "من",
+    "noMoreData": "لا توجد بيانات إضافية",
+    "loadMore": "تحميل المزيد"
   },
   "auth": {
     "brand": {
@@ -199,5 +209,9 @@
     "clean": "بدون تحديد",
     "errorTitle": "الصورة غير متاحة",
     "errorDesc": "تعذّر تحميل اللقطة."
+  },
+  "paginatedSelect": {
+    "loading": "جاري تحميل الخيارات…",
+    "noOptions": "لا توجد خيارات"
   }
 }

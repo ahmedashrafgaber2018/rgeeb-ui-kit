@@ -22,7 +22,17 @@
     "retry": "Try again",
     "somethingWentWrong": "Something went wrong",
     "offline": "You are offline. Some data may be out of date.",
-    "back": "Back"
+    "back": "Back",
+    "showingOf": "Showing {{start}}–{{end}} of {{total}}",
+    "page": "Page",
+    "firstPage": "First Page",
+    "previous": "Previous",
+    "next": "Next",
+    "lastPage": "Last Page",
+    "showing": "Showing",
+    "of": "of",
+    "noMoreData": "No more data",
+    "loadMore": "Load more"
   },
   "auth": {
     "brand": {
@@ -199,5 +209,9 @@
     "clean": "Clean",
     "errorTitle": "Picture unavailable",
     "errorDesc": "The snapshot could not be loaded."
+  },
+  "paginatedSelect": {
+    "loading": "Loading options…",
+    "noOptions": "No options found"
   }
 }
